@@ -3,8 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="Mix.css">
+    <title>Cartoon To-Do List</title>
+    <meta name="description" content="Fun cartoon-themed to-do list app with date and time tracking">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="To do It.css">
+
+       
 </head>
 <body>
     <!-- Navbar -->
@@ -17,14 +23,15 @@
                         <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
                     </svg>
                 </div>
-                <h1 class="nav-title">To Do List Yeet</h1>
+                <h1 class="nav-title">My To-Do List!</h1>
             </div>
-            <div class="nav-tagline">All Work Can be Done here 🎯</div>
+            <div class="nav-tagline">Get Things Done! 🎯</div>
         </div>
     </nav>
+
     <!-- Main Content -->
     <div class="container">
-        <!-- Add To do Form -->
+        <!-- Add Todo Form -->
         <div class="add-form cartoon-border cartoon-shadow">
             <input 
                 type="text" 
@@ -52,303 +59,305 @@
                 </button>
             </div>
         </div>
-          <!-- Active Todos -->
-          <div id="activeTodos" style="margin-bottom: 2rem;"></div>
 
-          <!-- Completed Todos -->
-          <div id="completedTodos"></div>
-  
-          <!-- Empty State -->
-          <div id="emptyState" class="empty-state cartoon-border cartoon-shadow" style="display: none;">
-              <p class="empty-text">No tasks yet! Add one above to get started! 🚀</p>
-          </div>
-      </div>
- <!-- Footer with Pong Game -->
- <footer class="cartoon-border-t">
-    <div class="footer-container">
-        <h2 class="footer-title">Take a Break - Play Pong! 🎮</h2>
-        <div class="pong-container">
-            <div class="pong-controls">
-                <div class="pong-score">You: <span id="playerScore">0</span> | AI: <span id="aiScore">0</span></div>
-                <button id="startBtn" class="btn btn-primary cartoon-shadow-sm cartoon-border">Start Game 🎮</button>
-                <button id="stopBtn" class="btn btn-delete cartoon-shadow-sm cartoon-border" style="display: none;">Stop Game</button>
-            </div>
-            <canvas 
-                id="pongCanvas" 
-                width="600" 
-                height="300" 
-                class="cartoon-border cartoon-shadow"
-            ></canvas>
-            <p class="pong-hint">Move your mouse to control the left paddle!</p>
-        </div>
-        <div class="footer-copyright">
-            <p>© 2024 Copyrights Reserved. 🎉</p>
+        <!-- Active Todos -->
+        <div id="activeTodos" style="margin-bottom: 2rem;"></div>
+
+        <!-- Completed Todos -->
+        <div id="completedTodos"></div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state cartoon-border cartoon-shadow" style="display: none;">
+            <p class="empty-text">No tasks yet! Add one above to get started! 🚀</p>
         </div>
     </div>
-</footer>
 
-<script>
-    // Todo List Logic
-    let todos = JSON.parse(localStorage.getItem('cartoon-todos') || '[]');
+    <!-- Footer with Pong Game -->
+    <footer class="cartoon-border-t">
+        <div class="footer-container">
+            <h2 class="footer-title">Take a Break - Play Pong! 🎮</h2>
+            <div class="pong-container">
+                <div class="pong-controls">
+                    <div class="pong-score">You: <span id="playerScore">0</span> | AI: <span id="aiScore">0</span></div>
+                    <button id="startBtn" class="btn btn-primary cartoon-shadow-sm cartoon-border">Start Game 🎮</button>
+                    <button id="stopBtn" class="btn btn-delete cartoon-shadow-sm cartoon-border" style="display: none;">Stop Game</button>
+                </div>
+                <canvas 
+                    id="pongCanvas" 
+                    width="600" 
+                    height="300" 
+                    class="cartoon-border cartoon-shadow"
+                ></canvas>
+                <p class="pong-hint">Move your mouse to control the left paddle!</p>
+            </div>
+            <div class="footer-copyright">
+                <p>© 2024 Cartoon Todo. Have fun and stay productive! 🎉</p>
+            </div>
+        </div>
+    </footer>
 
-    function saveTodos() {
-        localStorage.setItem('cartoon-todos', JSON.stringify(todos));
-    }
+    <script>
+        // Todo List Logic
+        let todos = JSON.parse(localStorage.getItem('cartoon-todos') || '[]');
 
-    function renderTodos() {
-        const activeTodos = todos.filter(t => !t.completed);
-        const completedTodos = todos.filter(t => t.completed);
-
-        const activeContainer = document.getElementById('activeTodos');
-        const completedContainer = document.getElementById('completedTodos');
-        const emptyState = document.getElementById('emptyState');
-
-        activeContainer.innerHTML = '';
-        completedContainer.innerHTML = '';
-
-        if (todos.length === 0) {
-            emptyState.style.display = 'block';
-        } else {
-            emptyState.style.display = 'none';
+        function saveTodos() {
+            localStorage.setItem('cartoon-todos', JSON.stringify(todos));
         }
 
-        if (activeTodos.length > 0) {
-            activeContainer.innerHTML = '<h2 class="section-title">Active Tasks 🎯</h2>';
-            activeTodos.forEach(todo => {
-                activeContainer.appendChild(createTodoElement(todo));
-            });
-        }
+        function renderTodos() {
+            const activeTodos = todos.filter(t => !t.completed);
+            const completedTodos = todos.filter(t => t.completed);
 
-        if (completedTodos.length > 0) {
-            completedContainer.innerHTML = '<h2 class="section-title">Completed Tasks ✅</h2>';
-            completedTodos.forEach(todo => {
-                completedContainer.appendChild(createTodoElement(todo));
-            });
-        }
-    }
+            const activeContainer = document.getElementById('activeTodos');
+            const completedContainer = document.getElementById('completedTodos');
+            const emptyState = document.getElementById('emptyState');
 
-    function createTodoElement(todo) {
-        const div = document.createElement('div');
-        div.className = `todo-item cartoon-border cartoon-shadow ${todo.completed ? 'completed' : ''}`;
-        
-        const checkbox = document.createElement('input');
-        checkbox.type = 'checkbox';
-        checkbox.className = 'checkbox';
-        checkbox.checked = todo.completed;
-        checkbox.onchange = () => toggleTodo(todo.id);
+            activeContainer.innerHTML = '';
+            completedContainer.innerHTML = '';
 
-        const content = document.createElement('div');
-        content.className = 'todo-content';
-
-        const text = document.createElement('p');
-        text.className = `todo-text ${todo.completed ? 'completed' : ''}`;
-        text.textContent = todo.text;
-        content.appendChild(text);
-
-        if (todo.date || todo.time) {
-            const meta = document.createElement('div');
-            meta.className = 'todo-meta';
-            
-            if (todo.date) {
-                const dateBadge = document.createElement('div');
-                dateBadge.className = 'meta-badge';
-                dateBadge.innerHTML = `📅 ${new Date(todo.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`;
-                meta.appendChild(dateBadge);
+            if (todos.length === 0) {
+                emptyState.style.display = 'block';
+            } else {
+                emptyState.style.display = 'none';
             }
-            
-            if (todo.time) {
-                const timeBadge = document.createElement('div');
-                timeBadge.className = 'meta-badge';
-                timeBadge.innerHTML = `🕐 ${todo.time}`;
-                meta.appendChild(timeBadge);
+
+            if (activeTodos.length > 0) {
+                activeContainer.innerHTML = '<h2 class="section-title">Active Tasks 🎯</h2>';
+                activeTodos.forEach(todo => {
+                    activeContainer.appendChild(createTodoElement(todo));
+                });
             }
-            
-            content.appendChild(meta);
+
+            if (completedTodos.length > 0) {
+                completedContainer.innerHTML = '<h2 class="section-title">Completed Tasks ✅</h2>';
+                completedTodos.forEach(todo => {
+                    completedContainer.appendChild(createTodoElement(todo));
+                });
+            }
         }
 
-        const deleteBtn = document.createElement('button');
-        deleteBtn.className = 'btn-delete cartoon-border cartoon-hover';
-        deleteBtn.innerHTML = '🗑️';
-        deleteBtn.onclick = () => deleteTodo(todo.id);
-
-        div.appendChild(checkbox);
-        div.appendChild(content);
-        div.appendChild(deleteBtn);
-
-        return div;
-    }
-
-    function addTodo() {
-        const input = document.getElementById('todoInput');
-        const dateInput = document.getElementById('dateInput');
-        const timeInput = document.getElementById('timeInput');
-
-        if (input.value.trim()) {
-            const newTodo = {
-                id: Date.now().toString(),
-                text: input.value,
-                completed: false,
-                date: dateInput.value || null,
-                time: timeInput.value || null
-            };
+        function createTodoElement(todo) {
+            const div = document.createElement('div');
+            div.className = `todo-item cartoon-border cartoon-shadow ${todo.completed ? 'completed' : ''}`;
             
-            todos.unshift(newTodo);
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.className = 'checkbox';
+            checkbox.checked = todo.completed;
+            checkbox.onchange = () => toggleTodo(todo.id);
+
+            const content = document.createElement('div');
+            content.className = 'todo-content';
+
+            const text = document.createElement('p');
+            text.className = `todo-text ${todo.completed ? 'completed' : ''}`;
+            text.textContent = todo.text;
+            content.appendChild(text);
+
+            if (todo.date || todo.time) {
+                const meta = document.createElement('div');
+                meta.className = 'todo-meta';
+                
+                if (todo.date) {
+                    const dateBadge = document.createElement('div');
+                    dateBadge.className = 'meta-badge';
+                    dateBadge.innerHTML = `📅 ${new Date(todo.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`;
+                    meta.appendChild(dateBadge);
+                }
+                
+                if (todo.time) {
+                    const timeBadge = document.createElement('div');
+                    timeBadge.className = 'meta-badge';
+                    timeBadge.innerHTML = `🕐 ${todo.time}`;
+                    meta.appendChild(timeBadge);
+                }
+                
+                content.appendChild(meta);
+            }
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.className = 'btn-delete cartoon-border cartoon-hover';
+            deleteBtn.innerHTML = '🗑️';
+            deleteBtn.onclick = () => deleteTodo(todo.id);
+
+            div.appendChild(checkbox);
+            div.appendChild(content);
+            div.appendChild(deleteBtn);
+
+            return div;
+        }
+
+        function addTodo() {
+            const input = document.getElementById('todoInput');
+            const dateInput = document.getElementById('dateInput');
+            const timeInput = document.getElementById('timeInput');
+
+            if (input.value.trim()) {
+                const newTodo = {
+                    id: Date.now().toString(),
+                    text: input.value,
+                    completed: false,
+                    date: dateInput.value || null,
+                    time: timeInput.value || null
+                };
+                
+                todos.unshift(newTodo);
+                saveTodos();
+                renderTodos();
+                
+                input.value = '';
+                dateInput.value = '';
+                timeInput.value = '';
+            }
+        }
+
+        function toggleTodo(id) {
+            todos = todos.map(todo => 
+                todo.id === id ? { ...todo, completed: !todo.completed } : todo
+            );
             saveTodos();
             renderTodos();
-            
-            input.value = '';
-            dateInput.value = '';
-            timeInput.value = '';
-        }
-    }
-
-    function toggleTodo(id) {
-        todos = todos.map(todo => 
-            todo.id === id ? { ...todo, completed: !todo.completed } : todo
-        );
-        saveTodos();
-        renderTodos();
-    }
-
-    function deleteTodo(id) {
-        todos = todos.filter(todo => todo.id !== id);
-        saveTodos();
-        renderTodos();
-    }
-
-    document.getElementById('addBtn').onclick = addTodo;
-    document.getElementById('todoInput').onkeypress = (e) => {
-        if (e.key === 'Enter') addTodo();
-    };
-
-    // Pong Game Logic
-    const canvas = document.getElementById('pongCanvas');
-    const ctx = canvas.getContext('2d');
-    let isPlaying = false;
-    let animationId = null;
-
-    const game = {
-        ball: { x: 300, y: 150, dx: 3, dy: 3, radius: 8 },
-        playerPaddle: { x: 10, y: 125, width: 10, height: 50 },
-        aiPaddle: { x: 580, y: 125, width: 10, height: 50 },
-        score: { player: 0, ai: 0 }
-    };
-
-    function drawGame() {
-        ctx.fillStyle = 'hsl(45, 30%, 95%)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        ctx.strokeStyle = 'hsl(0, 0%, 10%)';
-        ctx.lineWidth = 2;
-        ctx.setLineDash([10, 10]);
-        ctx.beginPath();
-        ctx.moveTo(canvas.width / 2, 0);
-        ctx.lineTo(canvas.width / 2, canvas.height);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        ctx.fillStyle = 'hsl(0, 85%, 45%)';
-        ctx.fillRect(game.playerPaddle.x, game.playerPaddle.y, game.playerPaddle.width, game.playerPaddle.height);
-        ctx.fillRect(game.aiPaddle.x, game.aiPaddle.y, game.aiPaddle.width, game.aiPaddle.height);
-
-        ctx.beginPath();
-        ctx.arc(game.ball.x, game.ball.y, game.ball.radius, 0, Math.PI * 2);
-        ctx.fillStyle = 'hsl(0, 0%, 10%)';
-        ctx.fill();
-    }
-
-    function updateGame() {
-        game.ball.x += game.ball.dx;
-        game.ball.y += game.ball.dy;
-
-        if (game.ball.y + game.ball.radius > canvas.height || game.ball.y - game.ball.radius < 0) {
-            game.ball.dy = -game.ball.dy;
         }
 
-        if (game.ball.x - game.ball.radius < game.playerPaddle.x + game.playerPaddle.width &&
-            game.ball.y > game.playerPaddle.y &&
-            game.ball.y < game.playerPaddle.y + game.playerPaddle.height) {
+        function deleteTodo(id) {
+            todos = todos.filter(todo => todo.id !== id);
+            saveTodos();
+            renderTodos();
+        }
+
+        document.getElementById('addBtn').onclick = addTodo;
+        document.getElementById('todoInput').onkeypress = (e) => {
+            if (e.key === 'Enter') addTodo();
+        };
+
+        // Pong Game Logic
+        const canvas = document.getElementById('pongCanvas');
+        const ctx = canvas.getContext('2d');
+        let isPlaying = false;
+        let animationId = null;
+
+        const game = {
+            ball: { x: 300, y: 150, dx: 3, dy: 3, radius: 8 },
+            playerPaddle: { x: 10, y: 125, width: 10, height: 50 },
+            aiPaddle: { x: 580, y: 125, width: 10, height: 50 },
+            score: { player: 0, ai: 0 }
+        };
+
+        function drawGame() {
+            ctx.fillStyle = 'hsl(45, 30%, 95%)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.strokeStyle = 'hsl(0, 0%, 10%)';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([10, 10]);
+            ctx.beginPath();
+            ctx.moveTo(canvas.width / 2, 0);
+            ctx.lineTo(canvas.width / 2, canvas.height);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.fillStyle = 'hsl(0, 85%, 45%)';
+            ctx.fillRect(game.playerPaddle.x, game.playerPaddle.y, game.playerPaddle.width, game.playerPaddle.height);
+            ctx.fillRect(game.aiPaddle.x, game.aiPaddle.y, game.aiPaddle.width, game.aiPaddle.height);
+
+            ctx.beginPath();
+            ctx.arc(game.ball.x, game.ball.y, game.ball.radius, 0, Math.PI * 2);
+            ctx.fillStyle = 'hsl(0, 0%, 10%)';
+            ctx.fill();
+        }
+
+        function updateGame() {
+            game.ball.x += game.ball.dx;
+            game.ball.y += game.ball.dy;
+
+            if (game.ball.y + game.ball.radius > canvas.height || game.ball.y - game.ball.radius < 0) {
+                game.ball.dy = -game.ball.dy;
+            }
+
+            if (game.ball.x - game.ball.radius < game.playerPaddle.x + game.playerPaddle.width &&
+                game.ball.y > game.playerPaddle.y &&
+                game.ball.y < game.playerPaddle.y + game.playerPaddle.height) {
+                game.ball.dx = -game.ball.dx;
+                game.ball.x = game.playerPaddle.x + game.playerPaddle.width + game.ball.radius;
+            }
+
+            if (game.ball.x + game.ball.radius > game.aiPaddle.x &&
+                game.ball.y > game.aiPaddle.y &&
+                game.ball.y < game.aiPaddle.y + game.aiPaddle.height) {
+                game.ball.dx = -game.ball.dx;
+                game.ball.x = game.aiPaddle.x - game.ball.radius;
+            }
+
+            if (game.ball.x - game.ball.radius < 0) {
+                game.score.ai++;
+                document.getElementById('aiScore').textContent = game.score.ai;
+                resetBall();
+            }
+            if (game.ball.x + game.ball.radius > canvas.width) {
+                game.score.player++;
+                document.getElementById('playerScore').textContent = game.score.player;
+                resetBall();
+            }
+
+            const aiSpeed = 2.5;
+            if (game.aiPaddle.y + game.aiPaddle.height / 2 < game.ball.y) {
+                game.aiPaddle.y += aiSpeed;
+            } else {
+                game.aiPaddle.y -= aiSpeed;
+            }
+
+            if (game.aiPaddle.y < 0) game.aiPaddle.y = 0;
+            if (game.aiPaddle.y + game.aiPaddle.height > canvas.height)
+                game.aiPaddle.y = canvas.height - game.aiPaddle.height;
+        }
+
+        function resetBall() {
+            game.ball.x = canvas.width / 2;
+            game.ball.y = canvas.height / 2;
             game.ball.dx = -game.ball.dx;
-            game.ball.x = game.playerPaddle.x + game.playerPaddle.width + game.ball.radius;
+            game.ball.dy = (Math.random() - 0.5) * 6;
         }
 
-        if (game.ball.x + game.ball.radius > game.aiPaddle.x &&
-            game.ball.y > game.aiPaddle.y &&
-            game.ball.y < game.aiPaddle.y + game.aiPaddle.height) {
-            game.ball.dx = -game.ball.dx;
-            game.ball.x = game.aiPaddle.x - game.ball.radius;
+        function gameLoop() {
+            if (!isPlaying) return;
+            drawGame();
+            updateGame();
+            animationId = requestAnimationFrame(gameLoop);
         }
 
-        if (game.ball.x - game.ball.radius < 0) {
-            game.score.ai++;
-            document.getElementById('aiScore').textContent = game.score.ai;
-            resetBall();
-        }
-        if (game.ball.x + game.ball.radius > canvas.width) {
-            game.score.player++;
-            document.getElementById('playerScore').textContent = game.score.player;
-            resetBall();
-        }
+        canvas.addEventListener('mousemove', (e) => {
+            if (!isPlaying) return;
+            const rect = canvas.getBoundingClientRect();
+            const mouseY = e.clientY - rect.top;
+            game.playerPaddle.y = mouseY - game.playerPaddle.height / 2;
 
-        const aiSpeed = 2.5;
-        if (game.aiPaddle.y + game.aiPaddle.height / 2 < game.ball.y) {
-            game.aiPaddle.y += aiSpeed;
-        } else {
-            game.aiPaddle.y -= aiSpeed;
-        }
+            if (game.playerPaddle.y < 0) game.playerPaddle.y = 0;
+            if (game.playerPaddle.y + game.playerPaddle.height > canvas.height)
+                game.playerPaddle.y = canvas.height - game.playerPaddle.height;
+        });
 
-        if (game.aiPaddle.y < 0) game.aiPaddle.y = 0;
-        if (game.aiPaddle.y + game.aiPaddle.height > canvas.height)
-            game.aiPaddle.y = canvas.height - game.aiPaddle.height;
-    }
+        document.getElementById('startBtn').onclick = () => {
+            isPlaying = true;
+            game.score = { player: 0, ai: 0 };
+            document.getElementById('playerScore').textContent = '0';
+            document.getElementById('aiScore').textContent = '0';
+            document.getElementById('startBtn').style.display = 'none';
+            document.getElementById('stopBtn').style.display = 'block';
+            canvas.style.cursor = 'none';
+            gameLoop();
+        };
 
-    function resetBall() {
-        game.ball.x = canvas.width / 2;
-        game.ball.y = canvas.height / 2;
-        game.ball.dx = -game.ball.dx;
-        game.ball.dy = (Math.random() - 0.5) * 6;
-    }
+        document.getElementById('stopBtn').onclick = () => {
+            isPlaying = false;
+            if (animationId) cancelAnimationFrame(animationId);
+            document.getElementById('startBtn').style.display = 'block';
+            document.getElementById('stopBtn').style.display = 'none';
+            canvas.style.cursor = 'default';
+        };
 
-    function gameLoop() {
-        if (!isPlaying) return;
+        // Initialize
+        renderTodos();
         drawGame();
-        updateGame();
-        animationId = requestAnimationFrame(gameLoop);
-    }
-
-    canvas.addEventListener('mousemove', (e) => {
-        if (!isPlaying) return;
-        const rect = canvas.getBoundingClientRect();
-        const mouseY = e.clientY - rect.top;
-        game.playerPaddle.y = mouseY - game.playerPaddle.height / 2;
-
-        if (game.playerPaddle.y < 0) game.playerPaddle.y = 0;
-        if (game.playerPaddle.y + game.playerPaddle.height > canvas.height)
-            game.playerPaddle.y = canvas.height - game.playerPaddle.height;
-    });
-
-    document.getElementById('startBtn').onclick = () => {
-        isPlaying = true;
-        game.score = { player: 0, ai: 0 };
-        document.getElementById('playerScore').textContent = '0';
-        document.getElementById('aiScore').textContent = '0';
-        document.getElementById('startBtn').style.display = 'none';
-        document.getElementById('stopBtn').style.display = 'block';
-        canvas.style.cursor = 'none';
-        gameLoop();
-    };
-
-    document.getElementById('stopBtn').onclick = () => {
-        isPlaying = false;
-        if (animationId) cancelAnimationFrame(animationId);
-        document.getElementById('startBtn').style.display = 'block';
-        document.getElementById('stopBtn').style.display = 'none';
-        canvas.style.cursor = 'default';
-    };
-
-    // Initialize
-    renderTodos();
-    drawGame();
-</script>
+    </script>
 </body>
 </html>
